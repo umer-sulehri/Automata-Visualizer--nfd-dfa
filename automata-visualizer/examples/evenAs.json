@@ -1,0 +1,14 @@
+{
+  "type": "DFA",
+  "alphabet": ["a", "b"],
+  "states": [
+    { "id": "q0", "label": "q0", "x": 200, "y": 230, "isStart": true, "isAccepting": true },
+    { "id": "q1", "label": "q1", "x": 460, "y": 230, "isStart": false, "isAccepting": false }
+  ],
+  "transitions": [
+    { "from": "q0", "to": "q0", "label": "b" },
+    { "from": "q1", "to": "q1", "label": "b" },
+    { "from": "q0", "to": "q1", "label": "a" },
+    { "from": "q1", "to": "q0", "label": "a" }
+  ]
+}

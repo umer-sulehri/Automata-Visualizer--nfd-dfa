@@ -1,0 +1,16 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# Node (only used for the test harness)
+node_modules/
+npm-debug.log*
+
+# Logs and temp
+*.log
+tmp/

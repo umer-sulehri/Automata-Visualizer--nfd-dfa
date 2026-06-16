@@ -1,0 +1,17 @@
+{
+  "type": "DFA",
+  "alphabet": ["0", "1"],
+  "states": [
+    { "id": "r0", "label": "r0", "x": 320, "y": 110, "isStart": true, "isAccepting": true },
+    { "id": "r1", "label": "r1", "x": 180, "y": 340, "isStart": false, "isAccepting": false },
+    { "id": "r2", "label": "r2", "x": 460, "y": 340, "isStart": false, "isAccepting": false }
+  ],
+  "transitions": [
+    { "from": "r0", "to": "r0", "label": "0" },
+    { "from": "r0", "to": "r1", "label": "1" },
+    { "from": "r1", "to": "r2", "label": "0" },
+    { "from": "r1", "to": "r0", "label": "1" },
+    { "from": "r2", "to": "r1", "label": "0" },
+    { "from": "r2", "to": "r2", "label": "1" }
+  ]
+}

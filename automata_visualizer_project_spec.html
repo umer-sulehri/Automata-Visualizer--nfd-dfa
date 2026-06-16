@@ -1,0 +1,278 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary)}
+.page{padding:20px 0 32px}
+.hero{background:var(--color-background-secondary);border-radius:12px;padding:20px 24px;margin-bottom:28px;border:0.5px solid var(--color-border-tertiary)}
+.hero-title{font-size:17px;font-weight:500;line-height:1.4;margin-bottom:8px}
+.hero-sub{font-size:13px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:14px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px}
+.t-blue{background:#E6F1FB;color:#0C447C}
+.t-purple{background:#EEEDFE;color:#3C3489}
+.t-teal{background:#E1F5EE;color:#085041}
+.t-amber{background:#FAEEDA;color:#633806}
+.t-green{background:#EAF3DE;color:#27500A}
+.t-coral{background:#FAECE7;color:#712B13}
+.t-pink{background:#FBEAF0;color:#72243E}
+.section{margin-bottom:26px}
+.sec-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:8px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.sec-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.sd-blue{background:#378ADD}.sd-purple{background:#534AB7}.sd-teal{background:#1D9E75}
+.sd-amber{background:#BA7517}.sd-green{background:#639922}.sd-coral{background:#D85A30}
+.sd-pink{background:#D4537E}
+.sec-title{font-size:15px;font-weight:500}
+.prose{font-size:13px;line-height:1.75;color:var(--color-text-secondary);margin-bottom:10px}
+.prose strong{font-weight:500;color:var(--color-text-primary)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:520px){.two-col,.three-col{grid-template-columns:1fr}}
+.card{border:0.5px solid var(--color-border-tertiary);border-radius:10px;padding:13px 15px;background:var(--color-background-secondary)}
+.card-num{font-size:11px;font-weight:500;color:var(--color-text-tertiary);margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em}
+.card-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.card-body{font-size:12px;color:var(--color-text-secondary);line-height:1.7}
+.phase-row{display:grid;grid-template-columns:110px 1fr;gap:0;align-items:stretch;margin-bottom:4px}
+.phase-lbl{font-size:11px;font-weight:500;color:var(--color-text-tertiary);padding:10px 12px 10px 0;border-right:2px solid #378ADD;margin-right:16px;text-align:right;line-height:1.4}
+.phase-body{padding:10px 0}
+.phase-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.phase-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.65}
+.rubric-row{display:grid;grid-template-columns:1fr 60px;gap:10px;align-items:start;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.rubric-row:last-child{border-bottom:none}
+.rubric-title{font-weight:500;color:var(--color-text-primary);margin-bottom:3px;font-size:13px}
+.rubric-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.rubric-marks{font-size:15px;font-weight:500;color:var(--color-text-primary);text-align:right;padding-top:2px}
+.rubric-sub{font-size:11px;color:var(--color-text-tertiary);text-align:right}
+.total-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0 0;border-top:1px solid var(--color-border-secondary);margin-top:4px}
+.total-lbl{font-size:14px;font-weight:500}
+.total-val{font-size:20px;font-weight:500}
+.grade-band{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.grade-band:last-child{border-bottom:none}
+.grade-pill{font-size:12px;font-weight:500;padding:3px 12px;border-radius:20px;min-width:52px;text-align:center;flex-shrink:0;margin-top:2px}
+.g-a{background:#EAF3DE;color:#27500A}.g-b{background:#E6F1FB;color:#0C447C}
+.g-c{background:#FAEEDA;color:#633806}.g-f{background:#FCEBEB;color:#791F1F}
+.grade-desc{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.warn-box{background:#FAEEDA;border:0.5px solid #BA7517;border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.warn-title{font-size:13px;font-weight:500;color:#633806;margin-bottom:4px}
+.warn-body{font-size:12px;color:#854F0B;line-height:1.65}
+.info-box{background:var(--color-background-secondary);border-left:3px solid #378ADD;border-radius:0 10px 10px 0;padding:12px 16px;margin-bottom:14px;font-size:12px;color:var(--color-text-secondary);line-height:1.65}
+.info-box strong{font-weight:500;color:var(--color-text-primary)}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:520px){.feature-grid{grid-template-columns:1fr}}
+.feat-row{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px}
+.feat-row:last-child{border-bottom:none}
+.feat-badge{font-size:10px;font-weight:500;padding:2px 7px;border-radius:8px;flex-shrink:0;margin-top:1px}
+.fb-core{background:#FAECE7;color:#712B13}
+.fb-ext{background:#EEEDFE;color:#3C3489}
+.feat-text{color:var(--color-text-secondary);line-height:1.6}
+.feat-text strong{font-weight:500;color:var(--color-text-primary)}
+</style>
+<div class="page">
+
+<div class="hero">
+  <div class="hero-title">Automata Visualizer Tool</div>
+  <div class="hero-sub">Build an interactive web-based tool where users draw NFA or DFA state diagrams, enter input strings, and watch the automaton execute step-by-step — with live ε-closure display, animated active state highlighting, and on-screen NFA-to-DFA conversion showing the full subset construction process.</div>
+  <div class="hero-tags">
+    <span class="tag t-blue">Interactive web tool</span>
+    <span class="tag t-purple">NFA → DFA conversion</span>
+    <span class="tag t-teal">ε-closure computation</span>
+    <span class="tag t-amber">Step-by-step animation</span>
+    <span class="tag t-green">State diagram editor</span>
+    <span class="tag t-pink">Educational software</span>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-header"><div class="sec-dot sd-blue"></div><div class="sec-title">Project objective</div></div>
+  <div class="prose">you will build a <strong>fully interactive, browser-based automata visualizer</strong> — a teaching tool that makes DFA and NFA execution visible and understandable. The tool must allow a user to construct a state diagram by clicking to add states and drawing transitions between them, then enter an input string and watch the automaton process it character by character with the active state highlighted at each step.</div>
+  <div class="prose">The core technical challenge is implementing the <strong>NFA-to-DFA subset construction algorithm</strong> inside the tool — not just displaying a diagram, but actually computing ε-closures, building DFA state sets from NFA state powerset, and showing the user how each DFA state corresponds to a set of NFA states. This is the feature that transforms the project from a drawing app into a genuine learning tool rooted in TOA theory.</div>
+  <div class="info-box"><strong>Why this project matters:</strong> Every other project in the course produces a command-line program. This one produces a tool that other you and future batches — can actually use to understand the concepts. A well-built visualizer is a lasting contribution to the department. Groups should build it with that in mind.</div>
+</div>
+
+<div class="section">
+  <div class="sec-header"><div class="sec-dot sd-purple"></div><div class="sec-title">Required features — core vs extension</div></div>
+  <div class="feat-row">
+    <span class="feat-badge fb-core">Core</span>
+    <div class="feat-text"><strong>State editor:</strong> Click on the canvas to add states. Click an existing state to mark it as start or accepting (double-ring). Drag states to reposition them. Delete states and transitions.</div>
+  </div>
+  <div class="feat-row">
+    <span class="feat-badge fb-core">Core</span>
+    <div class="feat-text"><strong>Transition editor:</strong> Draw a transition by clicking source state then destination state and typing the label (a single character, or ε for epsilon). Self-loops supported. Multiple transitions between the same two states displayed as separate curved arrows.</div>
+  </div>
+  <div class="feat-row">
+    <span class="feat-badge fb-core">Core</span>
+    <div class="feat-text"><strong>NFA vs DFA mode toggle:</strong> User selects whether the automaton being drawn is an NFA (ε-transitions allowed, multiple transitions on same symbol allowed) or a DFA (deterministic, no ε). The tool enforces DFA constraints in DFA mode.</div>
+  </div>
+  <div class="feat-row">
+    <span class="feat-badge fb-core">Core</span>
+    <div class="feat-text"><strong>String simulation — step-by-step:</strong> User types an input string. Pressing Step highlights the currently active state(s), shows the current input character being consumed, and transitions to the next state(s). Final state shown as accepted (green) or rejected (red).</div>
+  </div>
+  <div class="feat-row">
+    <span class="feat-badge fb-core">Core</span>
+    <div class="feat-text"><strong>ε-closure display:</strong> For NFA mode, the tool computes and displays the ε-closure of every state on demand. When stepping through a string, the ε-closure of the current state set is shown as a highlighted group before each symbol is consumed.</div>
+  </div>
+  <div class="feat-row">
+    <span class="feat-badge fb-core">Core</span>
+    <div class="feat-text"><strong>NFA → DFA conversion panel:</strong> A dedicated panel that runs subset construction on the currently drawn NFA. Displays the resulting DFA as a new diagram beside the NFA. Shows the mapping: each DFA state labeled with the set of NFA states it represents (e.g., D₂ = {q₁, q₃, q₅}).</div>
+  </div>
+  <div class="feat-row">
+    <span class="feat-badge fb-core">Core</span>
+    <div class="feat-text"><strong>Save and load:</strong> Export the current automaton as a JSON file. Import a previously saved JSON to restore the diagram. At minimum, 5 pre-built example automata (DFA for even number of a's, NFA for strings ending in ab, etc.) loadable from a dropdown.</div>
+  </div>
+  <div class="feat-row">
+    <span class="feat-badge fb-ext">Extension</span>
+    <div class="feat-text"><strong>DFA minimization panel:</strong> Run Hopcroft's algorithm on a DFA and display the minimized DFA beside the original. Show the partition table at each refinement step.</div>
+  </div>
+  <div class="feat-row">
+    <span class="feat-badge fb-ext">Extension</span>
+    <div class="feat-text"><strong>String batch testing:</strong> Allow the user to paste a list of strings (one per line) and run the automaton on all of them, showing accept/reject for each in a results table.</div>
+  </div>
+  <div class="feat-row">
+    <span class="feat-badge fb-ext">Extension</span>
+    <div class="feat-text"><strong>Transition table view:</strong> Display the automaton's formal transition table (states × alphabet → next states) alongside the diagram. Updates live as the diagram changes.</div>
+  </div>
+  <div class="feat-row">
+    <span class="feat-badge fb-ext">Extension</span>
+    <div class="feat-text"><strong>Regex-to-NFA:</strong> Accept a regex pattern and automatically generate the NFA using Thompson's construction, drawn on the canvas. Connects to the Mini Regex Engine project concepts.</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-header"><div class="sec-dot sd-teal"></div><div class="sec-title">Technology choices</div></div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">Recommended stack</div>
+      <div class="card-body">HTML5 Canvas or SVG for the diagram drawing surface. Vanilla JavaScript or React for UI logic. No backend required — everything runs in the browser. This keeps deployment simple: the tool is a single HTML file that works without a server. D3.js is permitted for graph layout if groups want force-directed positioning.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">What is not permitted</div>
+      <div class="card-body">Using an existing automata visualization library (JFLAP, Automaton Simulator, graphviz.js with pre-built NFA logic). The diagram editor and all automata algorithms (ε-closure, subset construction) must be written by the group. UI component libraries (Bootstrap, Tailwind) are fine — automata logic must be original.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-header"><div class="sec-dot sd-amber"></div><div class="sec-title">The five pre-built example automata (required)</div></div>
+  <div class="prose">The tool must ship with at least five loadable example automata. These are not optional — they serve as the primary test cases for evaluation and as teaching examples for future you.</div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-num">Example 1 — DFA</div>
+      <div class="card-title">Strings with even number of a's</div>
+      <div class="card-body">Alphabet {a, b}. Two states: even-count (accepting, start) and odd-count. Demonstrates simplest DFA. Test strings: "aa" → accept, "a" → reject, "bab" → reject, "abba" → accept.</div>
+    </div>
+    <div class="card">
+      <div class="card-num">Example 2 — NFA</div>
+      <div class="card-title">Strings ending in "ab"</div>
+      <div class="card-body">Alphabet {a, b}. 3-state NFA with non-determinism on 'a'. Demonstrates why NFA is more compact than DFA for suffix matching. After conversion, DFA has more states.</div>
+    </div>
+    <div class="card">
+      <div class="card-num">Example 3 — NFA with ε</div>
+      <div class="card-title">Strings matching a* | b*</div>
+      <div class="card-body">Uses ε-transitions from a new start state to the two sub-NFAs. Directly demonstrates ε-closure computation — the ε-closure of the start state includes states from both branches.</div>
+    </div>
+    <div class="card">
+      <div class="card-num">Example 4 — DFA</div>
+      <div class="card-title">Binary strings divisible by 3</div>
+      <div class="card-body">Alphabet {0, 1}. Three states representing remainders 0, 1, 2. Classic example connecting DFA to number theory. Test: "110" (6) → accept, "101" (5) → reject.</div>
+    </div>
+    <div class="card">
+      <div class="card-num">Example 5 — NFA</div>
+      <div class="card-title">Strings containing "aba" as substring</div>
+      <div class="card-body">Non-deterministic substring matcher. After NFA-to-DFA conversion, the converted DFA should have 4 states — fewer than a naïve DFA construction would suggest. Good for showing minimization benefit.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-header"><div class="sec-dot sd-coral"></div><div class="sec-title">Steps to Follow</div></div>
+
+  <div class="phase-row">
+    <div class="phase-lbl">Step 1<br/>Architecture</div>
+    <div class="phase-body">
+      <div class="phase-title">Data model and component design</div>
+      <div class="phase-desc">Before writing any UI code, define the data model for the automaton: how states are stored (id, position, isStart, isAccepting), how transitions are stored (fromId, toId, label), and how the tool distinguishes NFA from DFA mode. Design the component layout — canvas area, control panel, conversion panel. This document prevents a situation where the NFA-to-DFA algorithm is grafted awkwardly onto a diagram tool that wasn't designed for it. Submit a 1-page design document at end of Week 1.</div>
+    </div>
+  </div>
+
+  <div class="phase-row">
+    <div class="phase-lbl">Step 2<br/>Diagram editor</div>
+    <div class="phase-body">
+      <div class="phase-title">Build the interactive state diagram editor</div>
+      <div class="phase-desc">Implement: click-to-add-state, drag-to-move, click-to-mark-start/accepting, draw-transition-by-clicking-two-states, label-entry popup, delete mode, self-loop rendering, curved arrows for parallel transitions, start-state arrow indicator, double-circle for accepting states. By end of Week 3 the diagram editor must be fully functional even if the simulation logic is not yet connected. Test by building all five example automata by hand in the editor.</div>
+    </div>
+  </div>
+
+  <div class="phase-row">
+    <div class="phase-lbl">Step 3<br/>Simulation</div>
+    <div class="phase-body">
+      <div class="phase-title">String simulation with step-by-step highlighting</div>
+      <div class="phase-desc">Implement the DFA simulation first — straightforward single-state traversal. Then implement NFA simulation: maintain a set of active states at each step, compute the move on each input symbol, compute ε-closure after each move. Highlight all active states simultaneously during NFA simulation. Show the current input character position with a cursor marker above the string. Display accept (green) or reject (red) at the final step.</div>
+    </div>
+  </div>
+
+  <div class="phase-row">
+    <div class="phase-lbl">Step 4<br/>ε-closure + NFA→DFA</div>
+    <div class="phase-body">
+      <div class="phase-title">ε-closure display and subset construction</div>
+      <div class="phase-desc">Implement the ε-closure computation function. Display the ε-closure of each state in the UI — either as a tooltip on hover or as a permanent panel showing the closure for the currently selected state. Then implement the full subset construction algorithm: start from ε-closure of start state, compute move + ε-closure for each symbol, label each DFA state with its NFA state set, mark DFA accepting states. Render the resulting DFA as a new diagram in the conversion panel.</div>
+    </div>
+  </div>
+
+  <div class="phase-row">
+    <div class="phase-lbl">Step 5<br/>Examples + Save</div>
+    <div class="phase-body">
+      <div class="phase-title">Pre-built examples, save/load, and polish</div>
+      <div class="phase-desc">Encode all five required example automata as JSON objects and wire them to a dropdown. Implement JSON export (download button) and JSON import (file upload or paste). Test each example: load it, run all test strings through simulation, run NFA-to-DFA conversion and verify the resulting DFA is correct. Fix any remaining UI issues — state labels misaligned, arrows overlapping state circles, ε symbols not rendering, etc.</div>
+    </div>
+  </div>
+
+  <div class="phase-row">
+    <div class="phase-lbl">Step 6<br/>Report + Demo</div>
+    <div class="phase-body">
+      <div class="phase-title">Extension features, report, and demo preparation</div>
+      <div class="phase-desc">Implement any extension feature the group chose (minimization panel, batch testing, transition table view, or regex-to-NFA). Write the final report (8–12 pages). Prepare the live demo: show the tool building Example 3 (ε-NFA) from scratch, running a string step-by-step, displaying ε-closure, converting to DFA, then loading Example 4 and running batch tests. Each student must demonstrate they can explain the ε-closure algorithm and the subset construction algorithm during the viva.</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-header"><div class="sec-dot sd-pink"></div><div class="sec-title">Deliverables</div></div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-num">Deliverable </div>
+      <div class="card-title">Architecture design document</div>
+      <div class="card-body">Data model (state object structure, transition object structure, automaton object structure). UI wireframe showing canvas, controls, and conversion panel layout. Technology choice with rationale. Role assignment per student. 1–2 pages. Submitted before UI coding begins.</div>
+    </div>
+    <div class="card">
+      <div class="card-num">Deliverable 2</div>
+      <div class="card-title">Working diagram editor (code checkpoint)</div>
+      <div class="card-body">A browser-loadable HTML file where you can draw automata manually. Must support: add/delete states, mark start/accepting, draw/delete transitions with labels, drag to reposition. All five example automata built and saved as screenshots showing correct diagrams. Instructor gives feedback before simulation is added.</div>
+    </div>
+    <div class="card">
+      <div class="card-num">Deliverable 3</div>
+      <div class="card-title">Complete working tool</div>
+      <div class="card-body">Full tool with simulation, ε-closure display, NFA-to-DFA conversion panel, all five examples loadable, save/load working. Submitted as a zipped folder (or single HTML file if self-contained). A test document showing screenshots of each example automaton running its test strings with correct accept/reject results.</div>
+    </div>
+    <div class="card">
+      <div class="card-num">Deliverable 4</div>
+      <div class="card-title">Final report + live demo</div>
+      <div class="card-body">Report: 8–12 pages with sections on Architecture, Diagram Editor Implementation, Simulation Algorithm, ε-Closure Algorithm, Subset Construction Implementation, Example Automata, Extension Feature (if any), and User Guide. Live 15-min demo + individual viva. Tool must run in a browser without installation.</div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<div class="section">
+  <div class="sec-header"><div class="sec-dot sd-coral"></div><div class="sec-title">Academic integrity</div></div>
+  <div class="prose"><strong>Strictly prohibited:</strong> Using JFLAP, Automaton Simulator, or any existing automata visualization library. Using a graph drawing library that includes built-in automata simulation (e.g., a library with an NFA class). Submitting a skin over an existing open-source automata tool.</div>
+  <div class="prose"><strong>Permitted:</strong> D3.js for force-directed layout only (not for automata logic). React, Vue, or vanilla JS for UI. Canvas or SVG API for rendering. Fabric.js or Konva.js for canvas interaction helpers. Any CSS framework for styling. All automata algorithms (ε-closure, simulation, subset construction) must be implemented by the group.</div>
+  <div class="warn-box">
+    <div class="warn-title">Most common failure mode for this project</div>
+    <div class="warn-body">Groups build a beautiful diagram editor in Weeks 2–3 and spend all remaining time on visual polish — then discover in Week 6 that NFA-to-DFA conversion cannot be bolted on because the data model was not designed to support sets of states. The architecture document in Week 1 exists specifically to prevent this. The algorithm student must confirm the data model supports subset construction before the diagram editor student writes a single line of canvas code.</div>
+  </div>
+</div>
+
+</div>

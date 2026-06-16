@@ -1,0 +1,15 @@
+{
+  "type": "NFA",
+  "alphabet": ["a", "b"],
+  "states": [
+    { "id": "q0", "label": "q0", "x": 160, "y": 230, "isStart": true, "isAccepting": false },
+    { "id": "q1", "label": "q1", "x": 360, "y": 230, "isStart": false, "isAccepting": false },
+    { "id": "q2", "label": "q2", "x": 560, "y": 230, "isStart": false, "isAccepting": true }
+  ],
+  "transitions": [
+    { "from": "q0", "to": "q0", "label": "a" },
+    { "from": "q0", "to": "q0", "label": "b" },
+    { "from": "q0", "to": "q1", "label": "a" },
+    { "from": "q1", "to": "q2", "label": "b" }
+  ]
+}
